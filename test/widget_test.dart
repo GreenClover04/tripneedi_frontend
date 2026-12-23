@@ -1,30 +1,28 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:tripneedi_frontend/auth_service.dart';
 import 'package:tripneedi_frontend/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Shows GG Login button on login page', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('GG Login'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('BackendUser.fromJson parses backend UserInfo response', () {
+    final user = BackendUser.fromJson({
+      'id': 42,
+      'email': 'traveler@example.com',
+      'full_name': 'Trip User',
+      'alias_name': 'Trip',
+      'avatar_url': 'https://example.com/avatar.png',
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(user.id, 42);
+    expect(user.email, 'traveler@example.com');
+    expect(user.fullName, 'Trip User');
+    expect(user.aliasName, 'Trip');
+    expect(user.avatarUrl, 'https://example.com/avatar.png');
   });
 }
