@@ -14,8 +14,8 @@ RUN flutter pub get --enforce-lockfile
 COPY lib/ lib/
 COPY web/ web/
 ARG API_BASE_URL
-RUN test -n "$API_BASE_URL" && flutter build web --release --no-pub \
-    --dart-define="API_BASE_URL=$API_BASE_URL"
+RUN flutter build web --release --no-pub \
+    --dart-define="API_BASE_URL=${API_BASE_URL:-/api}"
 
 FROM caddy:2-alpine
 ENV XDG_DATA_HOME=/tmp

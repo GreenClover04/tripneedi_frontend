@@ -3,7 +3,8 @@ services:
     build:
       context: .
       args:
-        API_BASE_URL: ${API_BASE_URL:?Set API_BASE_URL in Portainer before building}
+        # The proxy strips /api before forwarding to the Go backend.
+        API_BASE_URL: ${API_BASE_URL:-/api}
     container_name: tripneedii-frontend-web
     restart: unless-stopped
     environment:
