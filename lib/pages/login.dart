@@ -41,11 +41,20 @@ class _LoginPageState extends State<LoginPage> {
         ),
       );
     } on GoogleSignInException catch (error) {
+      debugPrint(
+        'GoogleSignInException: code=${error.code}, '
+        'description=${error.description}, details=${error.details}',
+      );
       if (!mounted) return;
-      if (error.code != GoogleSignInExceptionCode.canceled) {
-        setState(() => _errorMessage = error.description ?? error.toString());
-      }
+      final detail = [
+        error.code.name,
+        if (error.description != null && error.description!.isNotEmpty)
+          error.description!,
+        if (error.details != null) error.details.toString(),
+      ].join(': ');
+      setState(() => _errorMessage = detail);
     } catch (error) {
+      debugPrint('Login error: $error');
       if (!mounted) return;
       setState(() => _errorMessage = error.toString());
     } finally {
