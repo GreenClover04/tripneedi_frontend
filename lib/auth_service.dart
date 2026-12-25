@@ -36,15 +36,17 @@ class BackendUser {
 class AuthService {
   const AuthService();
 
-  static const String _defaultApiBaseUrl =
-      'https://tripneedii-api-backend-api.csmsu.net';
+  static const String _defaultApiBaseUrl = 'https://tripneedii-api.csmsu.net';
   static const String _envApiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
   // URL ของ Go Backend (override ได้ด้วย --dart-define=API_BASE_URL=...)
   static String get apiBaseUrl {
-    final rawUrl =
-        _envApiBaseUrl.isNotEmpty ? _envApiBaseUrl : _defaultApiBaseUrl;
-    return rawUrl.endsWith('/') ? rawUrl.substring(0, rawUrl.length - 1) : rawUrl;
+    final rawUrl = _envApiBaseUrl.isNotEmpty
+        ? _envApiBaseUrl
+        : _defaultApiBaseUrl;
+    return rawUrl.endsWith('/')
+        ? rawUrl.substring(0, rawUrl.length - 1)
+        : rawUrl;
   }
 
   Future<BackendUser> loginWithGoogleIdToken(String idToken) async {
