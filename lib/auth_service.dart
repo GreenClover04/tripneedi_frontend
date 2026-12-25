@@ -47,9 +47,9 @@ class AuthService {
     }
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       // Android Emulator ใช้ 10.0.2.2 เพื่อเชื่อมต่อไปยัง localhost ของเครื่อง Mac
-      return 'http://10.0.2.2:8888';
+      return 'https://tripneedii-api-backend-api.csmsu.net/';
     }
-    return 'http://localhost:8888';
+    return 'https://tripneedii-api-backend-api.csmsu.net/';
   }
 
   Future<BackendUser> loginWithGoogleIdToken(String idToken) async {
