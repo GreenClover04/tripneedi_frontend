@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class BackendUser {
@@ -37,19 +36,15 @@ class BackendUser {
 class AuthService {
   const AuthService();
 
+  static const String _defaultApiBaseUrl =
+      'https://tripneedii-api-backend-api.csmsu.net';
   static const String _envApiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
-  // URL ของ Go Backend (SERVER_PORT=8888)
-  // สามารถ override ได้ด้วย --dart-define=API_BASE_URL=http://<MAC_IP>:8888
+  // URL ของ Go Backend (override ได้ด้วย --dart-define=API_BASE_URL=...)
   static String get apiBaseUrl {
-    if (_envApiBaseUrl.isNotEmpty) {
-      return _envApiBaseUrl;
-    }
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      // Android Emulator ใช้ 10.0.2.2 เพื่อเชื่อมต่อไปยัง localhost ของเครื่อง Mac
-      return 'https://tripneedii-api-backend-api.csmsu.net/';
-    }
-    return 'https://tripneedii-api-backend-api.csmsu.net/';
+    final rawUrl =
+        _envApiBaseUrl.isNotEmpty ? _envApiBaseUrl : _defaultApiBaseUrl;
+    return rawUrl.endsWith('/') ? rawUrl.substring(0, rawUrl.length - 1) : rawUrl;
   }
 
   Future<BackendUser> loginWithGoogleIdToken(String idToken) async {
