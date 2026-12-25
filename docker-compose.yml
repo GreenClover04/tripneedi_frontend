@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        API_BASE_URL: ${API_BASE_URL:?Set API_BASE_URL in Portainer before building}
+    container_name: tripneedii-frontend-web
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT:-8080}
+    networks:
+      - user-app-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:$$PORT/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+networks:
+  user-app-net:
+    external: true

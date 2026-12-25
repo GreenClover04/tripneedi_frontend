@@ -1,0 +1,12 @@
+# Only include the inputs needed by the Flutter web build.
+**
+!pubspec.yaml
+!pubspec.lock
+!lib/
+!lib/**
+!web/
+!web/**
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
